@@ -1,0 +1,36 @@
+{
+  "name": "google-classroom-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing the complete Google Classroom API v1 surface as tools",
+  "type": "module",
+  "bin": {
+    "google-classroom-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "start:http": "node dist/httpServer.js",
+    "dev": "tsx src/index.ts",
+    "authorize": "tsx src/authorize.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/registry.test.mjs tests/oidc.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "googleapis": "^176.0.0",
+    "jose": "^6.2.10",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
